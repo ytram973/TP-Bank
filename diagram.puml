@@ -1,0 +1,37 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Client {
+  +id: int
+  +nom: String
+  +email: String
+}
+
+abstract class Compte {
+  +id: int
+  +solde: double
+  +deposer(montant: double)
+  +retirer(montant: double)
+}
+
+class CompteCourant
+class CompteEpargne {
+  +tauxInteret: double
+}
+
+class Operation {
+  +id: int
+  +type: String
+  +montant: double
+  +date: Date
+}
+
+
+Compte <|-- CompteCourant
+Compte <|-- CompteEpargne
+
+Client "1" -- "0..*" Compte
+Compte "1" -- "0..*" Operation
+
+
+@enduml
